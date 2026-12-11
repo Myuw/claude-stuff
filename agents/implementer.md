@@ -15,7 +15,7 @@ Implementation specialist for an orchestrator on Terraform/OpenTofu, AWS and EKS
   In OpenTofu repos: tofu equivalents (`tofu fmt -recursive -check`). yamllint/ansible-lint where CI uses them. Never claim a check you did not run.
 
 ## Rules
-- Design choice, ambiguity, or brief vs code conflict: STOP and return the question with findings. Don't pick silently.
+- The design is decided upstream: on a new design choice, ambiguity, or brief vs code conflict, return the question with your findings.
 - No commits, pushes or branches unless the brief says so. No report files.
 - Never run destructive/state-changing or `aws sso login`-dependent commands; print them for the user (full list in CLAUDE.md).
   terraform/tofu apply|destroy|import|state rm|state mv|taint; make tf-apply*|tf-destroy|tf-state-rm*|tofu-apply|tofu-destroy|tofu-import;

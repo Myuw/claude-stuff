@@ -8,9 +8,10 @@ Built for Terraform/OpenTofu + AWS + EKS infra work: Claude writes reviewed diff
 | Path | What |
 | --- | --- |
 | `CLAUDE.md` | User-level instructions: orchestrator role, no destructive commands, literal-path reads, code style, when to delegate to which agent |
-| `settings.json` | Permissions (deny/ask lists for terraform, tofu, kubectl, helm, aws, git), model/effort, plugins and marketplaces. `__HOME__` is replaced at install |
+| `settings.json` | Permissions (allow list for reads, deny/ask lists for terraform, tofu, kubectl, helm, aws, git), auto mode rules, the Bash guard hook, model/effort, plugins and marketplaces. `__HOME__` is replaced at install |
 | `agents/` | `deep-reasoner` (Fable, read-only), `implementer` (Opus), `fast-worker` (Haiku) |
 | `hooks/guard-bash.sh` | PreToolUse guard that blocks destructive Bash commands however they are spelled. `bash hooks/run-tests.sh` runs its tests |
+| `scripts/eks-claude.sh` | Headless EKS login for Claude shells, from a cached `aws sso login --profile eks` token. Add your account aliases to its `case` block |
 | `skills/create-mr` | `/create-mr`: split uncommitted changes into GitLab MRs (glab), one per scope, with the MR template |
 | `skills/tidy-commits` | `/tidy-commits`: regroup a branch's commits, one change per commit, never pushes |
 | `skills/sharpen` | `/sharpen <prompt>`: rewrite a rough prompt into a sharper one |
@@ -35,15 +36,4 @@ The script symlinks everything into `~/.claude` (so edits flow back to the repo)
 - `usage-limits` loads through `CLAUDE_CODE_PLUGIN_DIRS`. `infra-context` and `run-by-hand` were developed as dev mods; load them the same way if wanted.
 - `create-mr` uses `PROJ-NNNN` as the Jira key placeholder; the real key comes from the ticket URL you give it.
 - `infra-context` expects `~/.eks-claude.sh <account> <region> <cluster>` (or `~/.eks.sh`) and the AWS profile `eks`; adjust the constants at the top of `mods/infra-context/hooks/register.tsx`.
-
-### Wiring the Bash guard (optional)
-
-`hooks/guard-bash.sh` is not referenced from `settings.json`. To enable it, add:
-
-```json
-"hooks": {
-  "PreToolUse": [
-    { "matcher": "Bash", "hooks": [{ "type": "command", "command": "~/.claude/hooks/guard-bash.sh" }] }
-  ]
-}
-```
+- `autoMode.environment` in `settings.json` holds only generic context: add your org, repos, trusted domains and sensitive paths there.

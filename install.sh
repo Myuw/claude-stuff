@@ -4,7 +4,7 @@
 set -u
 repo=$(cd "$(dirname "$0")" && pwd)
 dest="$HOME/.claude"
-mkdir -p "$dest/agents" "$dest/hooks" "$dest/skills" "$dest/mods"
+mkdir -p "$dest/agents" "$dest/hooks" "$dest/scripts" "$dest/skills" "$dest/mods"
 
 link() {
   if [ -e "$2" ] || [ -L "$2" ]; then
@@ -17,6 +17,7 @@ link() {
 link "$repo/CLAUDE.md" "$dest/CLAUDE.md"
 for f in "$repo"/agents/*.md; do link "$f" "$dest/agents/$(basename "$f")"; done
 for f in "$repo"/hooks/*; do link "$f" "$dest/hooks/$(basename "$f")"; done
+for f in "$repo"/scripts/*; do link "$f" "$dest/scripts/$(basename "$f")"; done
 for d in "$repo"/skills/*/; do link "${d%/}" "$dest/skills/$(basename "$d")"; done
 for d in "$repo"/mods/*/; do link "${d%/}" "$dest/mods/$(basename "$d")"; done
 

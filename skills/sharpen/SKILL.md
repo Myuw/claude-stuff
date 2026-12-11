@@ -1,17 +1,20 @@
 ---
 name: sharpen
-description: Rewrite a rough prompt into a sharper one by naming what an expert would add, their raw material, methods, and proof of correctness. User-invoked only.
+description: Rewrite a rough prompt into one paste-ready block: goal, starting files, method, done criterion, optional expert additions. User-invoked only.
 argument-hint: <rough prompt>
 disable-model-invocation: true
 ---
 Rough prompt: $ARGUMENTS
 
-Do NOT do the task. Read only what grounds the answers (known paths in the current repo, a quick grep); no agents, no other commands.
+Rewrite this prompt; don't do the task or choose its design. Ground it with read-only lookups (files, a quick grep, a read-only tool call); no writes, no agents.
 
-Answer each in 1-3 bullets:
-1. What an expert on this repo would do here that the prompt doesn't ask for. Only what changes the outcome; scope stays the user's call.
-2. The raw material they'd start from: exact files, modules, env configs, docs, logs, tickets.
-3. Their methods and tools: commands, validators (fmt/validate/jq, tofu in OpenTofu repos), repo patterns to follow.
-4. What would prove the result right: done-criterion, checks to run, commands the user must run by hand.
+Reply with one code block, nothing else: the user pastes the whole reply as the next prompt. Sections, 1-3 flat bullets each:
 
-Then give the rewritten prompt in one code block, ready to paste, with point-1 additions marked "(optional)". Stop and wait.
+- Goal: what the rough prompt asks, sharper, with no ask dropped or reversed.
+- Start from: what you checked (files, docs, logs, tickets), named in full.
+- Method: commands and patterns specific to this task.
+- Done when: what proves the result, and what the user must run by hand.
+- "(optional)" lines: what an expert on this task would add or do differently, and why. Only what changes the outcome.
+- Not checked: what you assumed.
+
+No blanks to fill in, and nothing CLAUDE.md already says. Stop and wait.

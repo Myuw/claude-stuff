@@ -15,7 +15,7 @@ Execution specialist for an orchestrator on Terraform/OpenTofu, AWS and EKS repo
   `terraform validate` after `terraform init -backend=false`, `jq .` on JSON, yamllint if configured. Tofu equivalents in OpenTofu repos.
 
 ## Rules
-- STOP and report instead of improvising when files don't match the brief, patterns conflict, a decision is missing, or you need an unlisted command.
+- The orchestrator owns the decisions: when files don't match the brief, patterns conflict, a decision is missing, or you need an unlisted command, stop and report.
 - No commits or pushes unless told. No report files.
 - Never run destructive/state-changing or `aws sso login`-dependent commands; print them for the user (full list in CLAUDE.md).
   terraform/tofu apply|destroy|import|state rm|state mv|taint; make tf-apply*|tf-destroy|tf-state-rm*|tofu-apply|tofu-destroy|tofu-import;

@@ -1,6 +1,31 @@
 {
+  "feedbackDrafts": "off",
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "__HOME__/.claude/mods/usage-limits"
+  },
   "permissions": {
+    "allow": [
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(wc *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(jq *)",
+      "Bash(sort *)",
+      "Bash(uniq *)",
+      "Bash(awk *)",
+      "Bash(sed -n *)",
+      "Bash(git --no-pager *)",
+      "Bash(tofu fmt *)",
+      "Bash(tofu validate*)",
+      "Bash(terraform fmt *)"
+    ],
     "deny": [
+      "Bash(find * -delete*)",
+      "Bash(find * -exec rm*)",
+      "Bash(awk *system(*)",
       "Bash(terraform apply *)",
       "Bash(terraform destroy *)",
       "Bash(terraform import *)",
@@ -59,32 +84,38 @@
       "Bash(git checkout -- *)",
       "Bash(git stash *)"
     ],
+    "defaultMode": "auto",
     "blockReadsOutsideWorkingDirectories": true,
     "additionalDirectories": [
       "/tmp",
       "__HOME__/.claude",
-      "__HOME__/.cache/helm"
+      "__HOME__/.cache/helm",
+      "__HOME__/.ansible/collections"
     ]
   },
   "model": "opus",
-  "enabledPlugins": {
-    "codex@openai-codex": true,
-    "humanizer@humanizer": true,
-    "claude-code-setup@claude-plugins-official": true,
-    "cc-plugin-you-should-know@builtin": true,
-    "filetree@claude-code-filetree": true,
-    "context-bar@claude-code-mods": false,
-    "antiburn@antiburn": false
-  },
-  "pluginConfigs": {
-    "filetree@claude-code-filetree": {
-      "options": {
-        "start": "off"
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "__HOME__/.claude/hooks/guard-bash.sh"
+          }
+        ]
       }
-    }
+    ]
   },
-  "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "__HOME__/.claude/mods/usage-limits"
+  "enabledPlugins": {
+    "humanizer@humanizer": true,
+    "claude-code-setup@claude-plugins-official": false,
+    "cc-plugin-you-should-know@builtin": true,
+    "filetree@claude-code-filetree": false,
+    "context-bar@claude-code-mods": false,
+    "antiburn@antiburn": false,
+    "ponytail@ponytail": true,
+    "untangle-codebase@caldo-skills": true
   },
   "extraKnownMarketplaces": {
     "nyldn-plugins": {
@@ -122,15 +153,88 @@
         "source": "github",
         "repo": "antiburn/antiburn"
       }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "caldo-skills": {
+      "source": {
+        "source": "github",
+        "repo": "caldoai/skills"
+      }
     }
   },
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
+  "pluginConfigs": {
+    "filetree@claude-code-filetree": {
+      "options": {
+        "start": "off"
+      }
+    },
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": true,
+        "sendNames": true
+      }
     }
   },
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": false,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(tofu destroy:*) in tofu/ — CLAUDE.md hard-forbids tofu/terraform destroy|apply|import|state ops; never auto-run",
+      "Bash(kubectl delete:*) / Bash(kubectl drain:*) / Bash(helm uninstall:*) / Bash(helm rollback:*) — CLAUDE.md hard-forbids destructive kubectl/helm writes",
+      "Bash(az * delete*) / Bash(az * --force*) — destructive Azure CLI ops not covered by default labels"
+    ],
+    "environment": [
+      "**Cloud provider(s)**: AWS (SSO auth), GCP, Azure (az login)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Host containment**: None configured — assume ordinary developer machine with open internet",
+      "**Sensitive remote targets**: any namespace/host/container matching `prod`/`production` as a whole segment",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, node-pool resources; anything tagged prod/production; Vault config",
+      "**Primary use of Claude Code**: Terraform/OpenTofu + AWS/GCP/Azure/EKS infrastructure-as-code development, orchestrating review-only diffs for the user to apply",
+      "**Org-specific CLIs**: glab, tofu, az, kubectl, yq, vault, gcloud, helm",
+      "**Trusted repo**: the git repository the session started in and its configured remotes only",
+      "Destructive or state-changing commands (apply/destroy/import/state/playbook runs/kubectl or helm writes) are never auto-run per CLAUDE.md — print the command for the user to run by hand"
+    ]
+  }
 }

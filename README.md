@@ -15,11 +15,12 @@ Built for Terraform/OpenTofu + AWS + EKS infra work: Claude writes reviewed diff
 | `skills/create-mr` | `/create-mr`: split uncommitted changes into GitLab MRs (glab), one per scope, with the MR template |
 | `skills/tidy-commits` | `/tidy-commits`: regroup a branch's commits, one change per commit, never pushes |
 | `skills/sharpen` | `/sharpen <prompt>`: rewrite a rough prompt into a sharper one |
+| `memory/` | My general feedback memories (git, MRs, docs, lint, code style), merged from per-project memory and scrubbed of company details. Not installed: copy what fits into `~/.claude/projects/<project>/memory/` |
 | `mods/usage-limits` | Five-hour / weekly rate-limit meters above the prompt (MIT fork of antiburn) |
 | `mods/infra-context` | Band above the prompt: AWS SSO expiry, last EKS cluster / tofu project targeted, repo@branch; red on prod |
 | `mods/run-by-hand` | Pane listing the commands Claude handed over to run by hand, and the Bash calls the guard blocked |
 
-Not saved on purpose: credentials, history, projects/memory, plugin caches, Anthropic-synced skills, generated mod types.
+Not saved on purpose: credentials, history, company or private memories, plugin caches, Anthropic-synced skills, generated mod types.
 
 ## Install
 

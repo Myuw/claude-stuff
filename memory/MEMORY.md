@@ -1,0 +1,26 @@
+# Memory Index
+
+- [Destructive commands gate](feedback-destructive-commands-gate.md) — never run destructive commands; the user runs them by hand
+- [No git writes](feedback-no-git.md) — no add/commit/stash/checkout etc. unless asked; read-only status/diff/log/blame is fine
+- [No unasked branch/commit](feedback-no-unasked-git-branch-commit.md) — never create a branch or commit unless asked; propose and wait
+- [Literal paths in Bash reads](literal-paths-in-bash-reads.md) — no $VAR/$(...)/loops/~ in grep/cat paths, or blockReadsOutsideWorkingDirectories prompts
+- [Keep it simple](feedback-keep-it-simple.md) — simplest design first; flat list + one loop, nested loops/data abstractions must be justified
+- [Comments only for why](feedback-comments.md) — few comments, justified, explain why the code exists, never what/how
+- [Commit message style](feedback-commit-message-style.md) — `type(scope): component - what`, components joined by `/`, no ticket except the first commit of a /create-mr branch
+- [No Co-Authored-By trailer](feedback-no-coauthor-trailer.md) — never add the Claude trailer to commits or the generated-with line to MRs
+- [One change per MR](feedback-one-change-per-mr.md) — split per revertable change, even within one module
+- [MR description short](feedback-mr-description-short.md) — Description 2-3 lines max, one short line per change; caveats go in chat
+- [MR deploy section](feedback-mr-deploy-section.md) — deploy = the make command only, no follow-up steps
+- [MR Slack link format](feedback-mr-slack-link.md) — support Slack thread in MR refs as `[Slack support request](url)`
+- [MR doc refs format](feedback-mr-doc-refs.md) — one `Notion :: [title](url)` per line, then the bare ticket key, no Jira link
+- [Moved blocks not committed](feedback-moved-blocks-not-committed.md) — moved.tf stays local, content goes in the MR test section as a details block
+- [Tofu import process](feedback-import-commands-only.md) — explain code changes, print make tofu-import for one test env first, then import {} file for the rest on request
+- [Airy format](feedback-airy-format.md) — answers and MR text easy to read: short blocks, blank lines, errors in code blocks, never packed
+- [Role names in backticks](feedback-role-names-code.md) — Ansible roles and code identifiers as inline code in MR text/docs
+- [Docs style](feedback-docs-style.md) — always create/edit related docs with each change; short airy runbooks, existing conventions
+- [Writing skills and md](writing-skills-and-md.md) — human-readable, best-practice skills/docs; repo .claude/skills, no personal paths or names
+- [Lint via Docker](feedback-lint-via-docker.md) — markdownlint, yamllint and CI ansible-lint through Docker on every touched file before committing
+- [Cite config source](cite-config-source.md) — every added config key/value needs a file:line source; show it in summaries
+- [glab token and --head](glab-token-and-head.md) — source .envrc in the same command; --head for another repo
+- [Docker for deps](feedback-docker-env.md) — always Docker for dependencies, no venv/system pip
+- [No local pollution](feedback-no-local-pollution.md) — never generate node_modules/lockfiles/venv locally, everything inside Docker
